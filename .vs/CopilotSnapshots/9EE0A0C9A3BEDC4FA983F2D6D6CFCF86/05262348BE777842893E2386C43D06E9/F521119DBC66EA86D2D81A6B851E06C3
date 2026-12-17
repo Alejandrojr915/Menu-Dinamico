@@ -1,0 +1,35 @@
+﻿[Regex] $reComment = '\s*//.*?$'
+
+$rutaBase = "C:\Users\aleja\source\repos\Proyecto_Final_Menu\Proyecto_Final_Menu"
+$secciones = @("Seccion_2", "Seccion_3", "Seccion_4")
+
+foreach ($seccion in $secciones) {
+    $rutaSeccion = "$rutaBase\$seccion"
+    $archivos = Get-ChildItem -Path $rutaSeccion -Filter "*.cs" -Recurse
+
+    foreach ($archivo in $archivos) {
+        $lineas = Get-Content $archivo.FullName
+        $lineasLimpias = @()
+
+        foreach ($linea in $lineas) {
+            $linea = $linea -replace '\s*//.*?$', ''
+            $linea = $linea -replace '/\*.*?\*/', ''
+
+            if ($linea.Trim() -ne "") {
+                $lineasLimpias += $linea
+            } else {
+                if ($lineasLimpias.Count -eq 0 -or $lineasLimpias[-1].Trim() -ne "") {
+                    $lineasLimpias += ""
+                }
+            }
+        }
+
+        $contenidoFinal = $lineasLimpias -join "`n"
+        $contenidoFinal = $contenidoFinal.Trim()
+
+        Set-Content $archivo.FullName -Value $contenidoFinal -Encoding UTF8 -Force
+        Write-Host "Procesado: $($archivo.FullName)"
+    }
+}
+
+Write-Host "Limpieza completada!"

@@ -1,0 +1,75 @@
+﻿using Spectre.Console;
+
+namespace Proyecto_Final_Menu.Seccion3_Biblioteca
+{
+    internal class Seccion3Menu
+    {
+        public static void Ejecutar()
+        {
+            bool salir = false;
+            while (!salir)
+            {
+                Console.Clear();
+
+                AnsiConsole.Write(
+                    new FigletText("📚 SECCIÓN 3")
+                        .Centered()
+                        .Color(Color.Magenta));
+
+                Design.EscribirCentrado("========================================");
+                Design.EscribirCentrado("  SISTEMA DE BIBLIOTECA CON PRÉSTAMOS 📚");
+                Design.EscribirCentrado("========================================");
+                Design.EscribirCentrado("1. Ejercicio 1");
+                Design.EscribirCentrado("2. Ejercicio 2");
+                Design.EscribirCentrado("3. Ejercicio 3");
+                Design.EscribirCentrado("4. Ejercicio 4");
+                Design.EscribirCentrado("5. Ejercicio 5");
+                Design.EscribirCentrado("0. Volver al Menú Principal");
+                Design.EscribirCentrado("========================================");
+
+                int anchoConsola = Console.WindowWidth;
+                int anchoMenu = 40;
+                int espaciosIzquierda = (anchoConsola - anchoMenu) / 2;
+                Console.Write(new string(' ', espaciosIzquierda));
+
+                string opcion = Validación.LeerCadena("Selecciona una opción: ");
+
+                switch (opcion)
+                {
+                    case "1":
+                        // Ejercicio 1 de la Sección 3
+                        Console.WriteLine("\nEjercicio 1 de la Sección 3");
+                        Console.ReadKey();
+                        break;
+                    case "2":
+                        // Ejercicio 2 de la Sección 3
+                        Console.WriteLine("\nEjercicio 2 de la Sección 3");
+                        Console.ReadKey();
+                        break;
+                    case "3":
+                        // Ejercicio 3 de la Sección 3
+                        Console.WriteLine("\nEjercicio 3 de la Sección 3");
+                        Console.ReadKey();
+                        break;
+                    case "4":
+                        // Ejercicio 4 de la Sección 3
+                        Console.WriteLine("\nEjercicio 4 de la Sección 3");
+                        Console.ReadKey();
+                        break;
+                    case "5":
+                        // Ejercicio 5 de la Sección 3
+                        Console.WriteLine("\nEjercicio 5 de la Sección 3");
+                        Console.ReadKey();
+                        break;
+                    case "0":
+                        salir = true;
+                        break;
+                    default:
+                        Console.WriteLine("\nOpción no válida. Intenta de nuevo.");
+                        Console.ReadKey();
+                        break;
+                }
+            }
+        }
+    }
+}
