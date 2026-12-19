@@ -6,3 +6,9 @@ Aplicación de consola en **.NET / C#** con **Spectre.Console** que reúne **20 
 - C# / .NET
 - Programación Orientada a Objetos (POO)
 - Spectre.Console
+
+## colaboradores
+-Gustambo
+-Ernesto
+-Yeti
+-Echabirria
