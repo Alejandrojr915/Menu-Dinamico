@@ -12,3 +12,6 @@ Aplicación de consola en **.NET / C#** con **Spectre.Console** que reúne **20 
 -Ernesto
 -Yeti
 -Echabirria
+
+## Profe:
+-Marcos 
